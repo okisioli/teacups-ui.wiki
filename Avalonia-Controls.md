@@ -1,6 +1,6 @@
 # Okisioli.Teacups.UI.Controls.Avalonia
 
-Reusable Avalonia control styles.
+Reusable Avalonia controls and styles.
 
 - [Root view](https://github.com/okisioli/teacups-ui/wiki/Root-View)
 - [Drawer sheet](https://github.com/okisioli/teacups-ui/wiki/Drawer-Sheet)
