@@ -1,5 +1,11 @@
 Documentation for [Teacups UI](https://github.com/okisioli/teacups-ui).
 
+## Getting Started
+
+[Show an OK dialog from a view model](https://github.com/okisioli/teacups-ui/wiki/Getting-Started).
+
+## Packages
+
 - Core
 - Behaviors
 - Controls
