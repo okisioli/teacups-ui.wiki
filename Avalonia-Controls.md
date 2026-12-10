@@ -1,4 +1,10 @@
-# Okisioli.Teacups.UI.Controls.Avalonia
+### Package
+
+```
+Okisioli.Teacups.UI.Avalonia
+```
+
+### Contents
 
 Custom controls and reusable styles for [Avalonia UI](https://avaloniaui.net/).
 
