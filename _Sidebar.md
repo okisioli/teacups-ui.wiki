@@ -1,7 +1,7 @@
 [Home](https://github.com/okisioli/teacups-ui/wiki/Home)
 
 - Core
-- Behaviors
+- [XAML Behaviors](https://github.com/okisioli/teacups-ui/wiki/Behaviors)
 - Controls
   - [WPF](https://github.com/okisioli/teacups-ui/wiki/WPF-Controls)
   - [Avalonia](https://github.com/okisioli/teacups-ui/wiki/Avalonia-Controls)
