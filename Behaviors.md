@@ -25,6 +25,8 @@ xmlns:b="clr-namespace:Okisioli.Teacups.UI.Behaviors.WPF;assembly=Okisioli.Teacu
 
 ## Usage
 
+Every behavior with a `Command` property also exposes an event. Bind the command, subscribe to the event, or use both. When both are configured, the command runs first. If `CanExecute` returns `false`, the event is skipped.
+
 ### [ClearTextOnEscapeBehavior](https://github.com/okisioli/teacups-ui/blob/main/src/Okisioli.Teacups.UI.Behaviors.Avalonia/ClearTextOnEscapeBehavior.cs)
 
 Clears the contents of a text input when the user presses Escape.
@@ -77,7 +79,6 @@ Runs a command or raises an event after the user presses and holds a control.
 
 - Passes the associated control's `DataContext` as the command parameter and as `EventArgs<object?>.Item` in the `LongPressed` event.
 - Runs when the duration elapses, before release.
-- Both gesture events support command-only, event-only, or combined use. When both are set, the command runs first. If its `CanExecute` returns false, the command and event are skipped.
 - Cancels on early release, pointer exit or loss of pointer capture.
 - Marks release as handled after a successful long press.
 
@@ -106,7 +107,7 @@ Extends `TextBoxSubmitBehavior` to submit text when the user enters a delimiter 
     <i:Interaction.Behaviors>
         <b:TaggingTextBoxBehavior Command="{Binding AddTagCommand}"
                                   Submitted="OnTextSubmitted"
-                                  Delimiter=","
+                                  Delimiter="&#32;"
                                   ClearOnSubmit="True" />
     </i:Interaction.Behaviors>
 </TextBox>
@@ -114,9 +115,9 @@ Extends `TextBoxSubmitBehavior` to submit text when the user enters a delimiter 
 
 - Matches committed text input, respecting keyboard layouts and IME character entry.
 - Consumes the delimiter without inserting it into the text box.
-- Supports any single-character delimiter, including a space (`Delimiter="&#32;"`).
+- Accepts a single-character delimiter. The default is a comma.
 - Does not automatically split pasted or multi-character input into multiple tags.
-- Inherits the submission, validation and binding-preservation semantics of `TextBoxSubmitBehavior`. Its `Submitted` event uses the same handler signature shown below.
+- Inherits the `Submitted` event from `TextBoxSubmitBehavior`.
 
 ### [TextBoxSubmitBehavior](https://github.com/okisioli/teacups-ui/blob/main/src/Okisioli.Teacups.UI.Behaviors.Avalonia/TextBoxSubmitBehavior.cs)
 
@@ -132,18 +133,8 @@ Submits the contents of a text box when the user presses Enter without modifier 
 </TextBox>
 ```
 
-Both behaviors pass the submitted text to the handler in `TextSubmittedEventArgs.Text`. Import the behavior namespace for your UI framework in the code-behind.
-
-```csharp
-private void OnTextSubmitted(object? sender, TextSubmittedEventArgs e)
-{
-    System.Diagnostics.Debug.WriteLine(e.Text);
-}
-```
-
-- Passes the exact text as a `string`, without trimming whitespace or rejecting empty strings.
-- When a command is assigned, its `CanExecute` method determines whether submission proceeds.
-- Runs the optional command before raising `Submitted`. Both happen before optional clearing. You can omit `Command` to handle submission entirely in code-behind.
+- Submits text without trimming whitespace or filtering out empty strings.
+- Raises `Submitted` before optional clearing. `ClearOnSubmit` defaults to `false` here and `true` for `TaggingTextBoxBehavior`.
 - Preserves existing bindings and restores focus when clearing the input.
 - Consumes confirmation input even when the command rejects submission.
 - In Avalonia, supports mobile keyboard confirmation, requests the `Done` return key and prevents premature submission during active IME composition.
