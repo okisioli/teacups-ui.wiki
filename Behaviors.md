@@ -1,0 +1,131 @@
+# Behaviors
+
+A collection of lightweight, reusable **UI behaviors** available for **both Avalonia and WPF**.
+
+## Packages
+
+- `Okisioli.Teacups.UI.Behaviors.Avalonia`
+- `Okisioli.Teacups.UI.Behaviors.WPF`
+
+### XAML namespaces
+
+**Avalonia**
+
+```xml
+xmlns:i="using:Avalonia.Xaml.Interactivity"
+xmlns:b="using:Okisioli.Teacups.UI.Behaviors.Avalonia"
+```
+
+**WPF**
+
+```xml
+xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+xmlns:b="clr-namespace:Okisioli.Teacups.UI.Behaviors.WPF;assembly=Okisioli.Teacups.UI.Behaviors.WPF"
+```
+
+## [ClearTextOnEscapeBehavior](https://github.com/okisioli/teacups-ui/blob/main/src/Okisioli.Teacups.UI.Behaviors.Avalonia/ClearTextOnEscapeBehavior.cs)
+
+Clears the contents of a text input when the user presses Escape.
+
+```xml
+<TextBox Text="{Binding SearchText}">
+    <i:Interaction.Behaviors>
+        <b:ClearTextOnEscapeBehavior SelectAllFirst="True" />
+    </i:Interaction.Behaviors>
+</TextBox>
+```
+
+- By default, the first Escape press selects all text and the second clears it.
+- Supports `AutoCompleteBox` in Avalonia and editable `ComboBox` in WPF, automatically closing their dropdowns.
+- Ignores read-only inputs and Escape pressed with modifier keys.
+- Preserves existing text bindings when clearing.
+
+## [ListBoxDoubleClickBehavior](https://github.com/okisioli/teacups-ui/blob/main/src/Okisioli.Teacups.UI.Behaviors.Avalonia/ListBoxDoubleClickBehavior.cs)
+
+Executes a command when the user double-clicks or double-taps a list item.
+
+```xml
+<ListBox ItemsSource="{Binding Items}">
+    <i:Interaction.Behaviors>
+        <b:ListBoxDoubleClickBehavior Command="{Binding OpenItemCommand}" />
+    </i:Interaction.Behaviors>
+</ListBox>
+```
+
+- Attaches directly to the `ListBox`, without modifying individual item templates.
+- Passes the actual clicked item's `DataContext` as the command parameter, independently of `SelectedItem`.
+- Ignores double-clicks on empty list space.
+
+## [LongPressBehavior](https://github.com/okisioli/teacups-ui/blob/main/src/Okisioli.Teacups.UI.Behaviors.Avalonia/LongPressBehavior.cs)
+
+Executes a command after the user presses and holds a control.
+
+```xml
+<Button Content="Hold to confirm">
+    <i:Interaction.Behaviors>
+        <b:LongPressBehavior Command="{Binding ConfirmCommand}"
+                             Duration="00:00:00.500" />
+    </i:Interaction.Behaviors>
+</Button>
+```
+
+- Passes the associated control's `DataContext` as the command parameter.
+- Executes when the duration elapses, without waiting for release.
+- Cancels on early release, pointer exit or loss of pointer capture.
+- Marks the release event as handled after successful execution.
+
+## [SelectOnFocusBehavior](https://github.com/okisioli/teacups-ui/blob/main/src/Okisioli.Teacups.UI.Behaviors.Avalonia/SelectOnFocusBehavior.cs)
+
+Selects the entire contents of a text box whenever it gains focus.
+
+```xml
+<TextBox Text="{Binding Value}">
+    <i:Interaction.Behaviors>
+        <b:SelectOnFocusBehavior />
+    </i:Interaction.Behaviors>
+</TextBox>
+```
+
+- Works with both mouse and keyboard navigation.
+- Accounts for pointer-induced caret positioning that might otherwise override the selection.
+- Defers selection through the UI dispatcher when necessary.
+
+## [TaggingTextBoxBehavior](https://github.com/okisioli/teacups-ui/blob/main/src/Okisioli.Teacups.UI.Behaviors.Avalonia/TaggingTextBoxBehavior.cs)
+
+Extends `TextBoxSubmitBehavior` to submit text when the user enters a delimiter or presses Enter.
+
+```xml
+<TextBox>
+    <i:Interaction.Behaviors>
+        <b:TaggingTextBoxBehavior Command="{Binding AddTagCommand}"
+                                  Delimiter=","
+                                  ClearOnSubmit="True" />
+    </i:Interaction.Behaviors>
+</TextBox>
+```
+
+- Matches committed text input, respecting keyboard layouts and IME character entry.
+- Consumes the delimiter without inserting it into the text box.
+- Supports any single-character delimiter, including a space (`Delimiter="&#32;"`).
+- Does not automatically split pasted or multi-character input into multiple tags.
+- Inherits the submission, validation and binding-preservation semantics of `TextBoxSubmitBehavior`.
+
+## [TextBoxSubmitBehavior](https://github.com/okisioli/teacups-ui/blob/main/src/Okisioli.Teacups.UI.Behaviors.Avalonia/TextBoxSubmitBehavior.cs)
+
+Submits the contents of a text box when the user presses Enter without modifier keys.
+
+```xml
+<TextBox>
+    <i:Interaction.Behaviors>
+        <b:TextBoxSubmitBehavior Command="{Binding SubmitCommand}"
+                                 ClearOnSubmit="False" />
+    </i:Interaction.Behaviors>
+</TextBox>
+```
+
+- Passes the exact text as a `string`, without trimming whitespace or rejecting empty strings.
+- Uses the command's `CanExecute` method to validate submission.
+- Exposes a `Submitted` event with the submitted text, before optional clearing.
+- Preserves existing bindings and restores focus when clearing the input.
+- Consumes confirmation input even when the command rejects submission.
+- In Avalonia, supports mobile keyboard confirmation, requests the `Done` return key and prevents premature submission during active IME composition.
