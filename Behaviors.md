@@ -1,5 +1,3 @@
-# Behaviors
-
 A collection of lightweight, reusable **UI behaviors** available for **both Avalonia and WPF**.
 
 ## Packages
