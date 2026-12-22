@@ -1,29 +1,31 @@
 A collection of lightweight, reusable **UI behaviors** available for **both Avalonia and WPF**.
 
-## Packages
+## Importing
+
+### Packages
 
 - `Okisioli.Teacups.UI.Behaviors.Avalonia`
 - `Okisioli.Teacups.UI.Behaviors.WPF`
 
-The Escape, double-click, and long-press event examples require a package version that includes [PR #211](https://github.com/okisioli/teacups-ui/pull/211).
-
 ### XAML namespaces
 
-**Avalonia**
+#### Avalonia
 
 ```xml
 xmlns:i="using:Avalonia.Xaml.Interactivity"
 xmlns:b="using:Okisioli.Teacups.UI.Behaviors.Avalonia"
 ```
 
-**WPF**
+#### WPF
 
 ```xml
 xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
 xmlns:b="clr-namespace:Okisioli.Teacups.UI.Behaviors.WPF;assembly=Okisioli.Teacups.UI.Behaviors.WPF"
 ```
 
-## [ClearTextOnEscapeBehavior](https://github.com/okisioli/teacups-ui/blob/main/src/Okisioli.Teacups.UI.Behaviors.Avalonia/ClearTextOnEscapeBehavior.cs)
+## Usage
+
+### [ClearTextOnEscapeBehavior](https://github.com/okisioli/teacups-ui/blob/main/src/Okisioli.Teacups.UI.Behaviors.Avalonia/ClearTextOnEscapeBehavior.cs)
 
 Clears the contents of a text input when the user presses Escape.
 
@@ -43,7 +45,7 @@ Clears the contents of a text input when the user presses Escape.
 - Preserves existing text bindings when clearing.
 - Raises `AllTextSelected` after selecting all text and `TextCleared` after clearing it. The clearing handler receives the previous text in `EventArgs<string>.Item`.
 
-## [ListBoxDoubleClickBehavior](https://github.com/okisioli/teacups-ui/blob/main/src/Okisioli.Teacups.UI.Behaviors.Avalonia/ListBoxDoubleClickBehavior.cs)
+### [ListBoxDoubleClickBehavior](https://github.com/okisioli/teacups-ui/blob/main/src/Okisioli.Teacups.UI.Behaviors.Avalonia/ListBoxDoubleClickBehavior.cs)
 
 Runs a command or raises an event when the user double-clicks or double-taps a list item.
 
@@ -59,7 +61,7 @@ Runs a command or raises an event when the user double-clicks or double-taps a l
 - Passes the clicked item's `DataContext` as the command parameter and as `EventArgs<object?>.Item` in the `ItemDoubleClicked` event, independently of `SelectedItem`.
 - Ignores double-clicks on empty list space.
 
-## [LongPressBehavior](https://github.com/okisioli/teacups-ui/blob/main/src/Okisioli.Teacups.UI.Behaviors.Avalonia/LongPressBehavior.cs)
+### [LongPressBehavior](https://github.com/okisioli/teacups-ui/blob/main/src/Okisioli.Teacups.UI.Behaviors.Avalonia/LongPressBehavior.cs)
 
 Runs a command or raises an event after the user presses and holds a control.
 
@@ -79,7 +81,7 @@ Runs a command or raises an event after the user presses and holds a control.
 - Cancels on early release, pointer exit or loss of pointer capture.
 - Marks release as handled after a successful long press.
 
-## [SelectOnFocusBehavior](https://github.com/okisioli/teacups-ui/blob/main/src/Okisioli.Teacups.UI.Behaviors.Avalonia/SelectOnFocusBehavior.cs)
+### [SelectOnFocusBehavior](https://github.com/okisioli/teacups-ui/blob/main/src/Okisioli.Teacups.UI.Behaviors.Avalonia/SelectOnFocusBehavior.cs)
 
 Selects the entire contents of a text box whenever it gains focus.
 
@@ -95,7 +97,7 @@ Selects the entire contents of a text box whenever it gains focus.
 - Accounts for pointer-induced caret positioning that might otherwise override the selection.
 - Defers selection through the UI dispatcher when necessary.
 
-## [TaggingTextBoxBehavior](https://github.com/okisioli/teacups-ui/blob/main/src/Okisioli.Teacups.UI.Behaviors.Avalonia/TaggingTextBoxBehavior.cs)
+### [TaggingTextBoxBehavior](https://github.com/okisioli/teacups-ui/blob/main/src/Okisioli.Teacups.UI.Behaviors.Avalonia/TaggingTextBoxBehavior.cs)
 
 Extends `TextBoxSubmitBehavior` to submit text when the user enters a delimiter or presses Enter.
 
@@ -116,7 +118,7 @@ Extends `TextBoxSubmitBehavior` to submit text when the user enters a delimiter 
 - Does not automatically split pasted or multi-character input into multiple tags.
 - Inherits the submission, validation and binding-preservation semantics of `TextBoxSubmitBehavior`. Its `Submitted` event uses the same handler signature shown below.
 
-## [TextBoxSubmitBehavior](https://github.com/okisioli/teacups-ui/blob/main/src/Okisioli.Teacups.UI.Behaviors.Avalonia/TextBoxSubmitBehavior.cs)
+### [TextBoxSubmitBehavior](https://github.com/okisioli/teacups-ui/blob/main/src/Okisioli.Teacups.UI.Behaviors.Avalonia/TextBoxSubmitBehavior.cs)
 
 Submits the contents of a text box when the user presses Enter without modifier keys.
 
