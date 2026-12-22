@@ -5,6 +5,8 @@ A collection of lightweight, reusable **UI behaviors** available for **both Aval
 - `Okisioli.Teacups.UI.Behaviors.Avalonia`
 - `Okisioli.Teacups.UI.Behaviors.WPF`
 
+The event examples below require a package version that includes [PR #211](https://github.com/okisioli/teacups-ui/pull/211).
+
 ### XAML namespaces
 
 **Avalonia**
@@ -28,7 +30,9 @@ Clears the contents of a text input when the user presses Escape.
 ```xml
 <TextBox Text="{Binding SearchText}">
     <i:Interaction.Behaviors>
-        <b:ClearTextOnEscapeBehavior SelectAllFirst="True" />
+        <b:ClearTextOnEscapeBehavior SelectAllFirst="True"
+                                     AllTextSelected="OnAllTextSelected"
+                                     TextCleared="OnTextCleared" />
     </i:Interaction.Behaviors>
 </TextBox>
 ```
@@ -37,40 +41,43 @@ Clears the contents of a text input when the user presses Escape.
 - Supports `AutoCompleteBox` in Avalonia and editable `ComboBox` in WPF, automatically closing their dropdowns.
 - Ignores read-only inputs and Escape pressed with modifier keys.
 - Preserves existing text bindings when clearing.
+- Raises `AllTextSelected` after selecting all text and `TextCleared` after clearing it. The clearing handler receives the previous text in `EventArgs<string>.Item`.
 
 ## [ListBoxDoubleClickBehavior](https://github.com/okisioli/teacups-ui/blob/main/src/Okisioli.Teacups.UI.Behaviors.Avalonia/ListBoxDoubleClickBehavior.cs)
 
-Executes a command when the user double-clicks or double-taps a list item.
+Runs a command or raises an event when the user double-clicks or double-taps a list item.
 
 ```xml
 <ListBox ItemsSource="{Binding Items}">
     <i:Interaction.Behaviors>
-        <b:ListBoxDoubleClickBehavior Command="{Binding OpenItemCommand}" />
+        <b:ListBoxDoubleClickBehavior ItemDoubleClicked="OnItemDoubleClicked" />
     </i:Interaction.Behaviors>
 </ListBox>
 ```
 
 - Attaches directly to the `ListBox`, without modifying individual item templates.
-- Passes the actual clicked item's `DataContext` as the command parameter, independently of `SelectedItem`.
+- Passes the clicked item's `DataContext` as the command parameter and as `EventArgs<object?>.Item` in the `ItemDoubleClicked` event, independently of `SelectedItem`.
 - Ignores double-clicks on empty list space.
 
 ## [LongPressBehavior](https://github.com/okisioli/teacups-ui/blob/main/src/Okisioli.Teacups.UI.Behaviors.Avalonia/LongPressBehavior.cs)
 
-Executes a command after the user presses and holds a control.
+Runs a command or raises an event after the user presses and holds a control.
 
 ```xml
 <Button Content="Hold to confirm">
     <i:Interaction.Behaviors>
         <b:LongPressBehavior Command="{Binding ConfirmCommand}"
+                             LongPressed="OnLongPressed"
                              Duration="00:00:00.500" />
     </i:Interaction.Behaviors>
 </Button>
 ```
 
-- Passes the associated control's `DataContext` as the command parameter.
-- Executes when the duration elapses, without waiting for release.
+- Passes the associated control's `DataContext` as the command parameter and as `EventArgs<object?>.Item` in the `LongPressed` event.
+- Runs when the duration elapses, before release.
+- Both gesture events support command-only, event-only, or combined use. When both are set, the command runs first. If its `CanExecute` returns false, the command and event are skipped.
 - Cancels on early release, pointer exit or loss of pointer capture.
-- Marks the release event as handled after successful execution.
+- Marks release as handled after a successful long press.
 
 ## [SelectOnFocusBehavior](https://github.com/okisioli/teacups-ui/blob/main/src/Okisioli.Teacups.UI.Behaviors.Avalonia/SelectOnFocusBehavior.cs)
 
