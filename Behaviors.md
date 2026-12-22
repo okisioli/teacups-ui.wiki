@@ -5,7 +5,7 @@ A collection of lightweight, reusable **UI behaviors** available for **both Aval
 - `Okisioli.Teacups.UI.Behaviors.Avalonia`
 - `Okisioli.Teacups.UI.Behaviors.WPF`
 
-The event examples below require a package version that includes [PR #211](https://github.com/okisioli/teacups-ui/pull/211).
+The Escape, double-click, and long-press event examples require a package version that includes [PR #211](https://github.com/okisioli/teacups-ui/pull/211).
 
 ### XAML namespaces
 
@@ -103,6 +103,7 @@ Extends `TextBoxSubmitBehavior` to submit text when the user enters a delimiter 
 <TextBox>
     <i:Interaction.Behaviors>
         <b:TaggingTextBoxBehavior Command="{Binding AddTagCommand}"
+                                  Submitted="OnTextSubmitted"
                                   Delimiter=","
                                   ClearOnSubmit="True" />
     </i:Interaction.Behaviors>
@@ -113,7 +114,7 @@ Extends `TextBoxSubmitBehavior` to submit text when the user enters a delimiter 
 - Consumes the delimiter without inserting it into the text box.
 - Supports any single-character delimiter, including a space (`Delimiter="&#32;"`).
 - Does not automatically split pasted or multi-character input into multiple tags.
-- Inherits the submission, validation and binding-preservation semantics of `TextBoxSubmitBehavior`.
+- Inherits the submission, validation and binding-preservation semantics of `TextBoxSubmitBehavior`. Its `Submitted` event uses the same handler signature shown below.
 
 ## [TextBoxSubmitBehavior](https://github.com/okisioli/teacups-ui/blob/main/src/Okisioli.Teacups.UI.Behaviors.Avalonia/TextBoxSubmitBehavior.cs)
 
@@ -123,14 +124,24 @@ Submits the contents of a text box when the user presses Enter without modifier 
 <TextBox>
     <i:Interaction.Behaviors>
         <b:TextBoxSubmitBehavior Command="{Binding SubmitCommand}"
+                                 Submitted="OnTextSubmitted"
                                  ClearOnSubmit="False" />
     </i:Interaction.Behaviors>
 </TextBox>
 ```
 
+Both behaviors pass the submitted text to the handler in `TextSubmittedEventArgs.Text`. Import the behavior namespace for your UI framework in the code-behind.
+
+```csharp
+private void OnTextSubmitted(object? sender, TextSubmittedEventArgs e)
+{
+    System.Diagnostics.Debug.WriteLine(e.Text);
+}
+```
+
 - Passes the exact text as a `string`, without trimming whitespace or rejecting empty strings.
-- Uses the command's `CanExecute` method to validate submission.
-- Exposes a `Submitted` event with the submitted text, before optional clearing.
+- When a command is assigned, its `CanExecute` method determines whether submission proceeds.
+- Runs the optional command before raising `Submitted`. Both happen before optional clearing. You can omit `Command` to handle submission entirely in code-behind.
 - Preserves existing bindings and restores focus when clearing the input.
 - Consumes confirmation input even when the command rejects submission.
 - In Avalonia, supports mobile keyboard confirmation, requests the `Done` return key and prevents premature submission during active IME composition.
