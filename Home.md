@@ -7,7 +7,7 @@ Documentation for [Teacups UI](https://github.com/okisioli/teacups-ui).
 ## Packages
 
 - Core
-- Behaviors
+- [Behaviors](https://github.com/okisioli/teacups-ui/wiki/Behaviors)
 - Controls
   - [WPF](https://github.com/okisioli/teacups-ui/wiki/WPF-Controls)
   - [Avalonia](https://github.com/okisioli/teacups-ui/wiki/Avalonia-Controls)
