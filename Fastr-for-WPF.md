@@ -1,5 +1,3 @@
-# Teacups UI Fastr for WPF
-
 Fastr provides a buffered item source, incremental collection updates, and an optional scroll reset for WPF item controls. It works with standard controls such as `ListBox` and with custom controls derived from `ItemsControl`.
 
 Add the `Okisioli.Teacups.UI.Fastr.WPF` package to a WPF project targeting `net10.0-windows`. The C# example also uses `DispatcherService` from `Okisioli.Teacups.UI.Core.WPF`.
